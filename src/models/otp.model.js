@@ -2,7 +2,7 @@ const mongoose = require("mongoose");
 
 const otpSchema = new mongoose.Schema({
   identifier: String,
-  otp: String,
+  otpHash: String,
   expiresAt: Date
 });
 

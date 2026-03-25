@@ -1,5 +1,6 @@
 const jwt = require("jsonwebtoken");
 
 module.exports = (payload) => {
-  return jwt.sign(payload, "SECRET", { expiresIn: "7d" });
+  const secret = process.env.JWT_SECRET || "CHANGE_ME_STRONG_SECRET";
+  return jwt.sign(payload, secret, { expiresIn: "24h" });
 };

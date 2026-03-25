@@ -6,7 +6,8 @@ exports.sendOtp = async (req, res) => {
     return res.status(403).json({ message: "Not allowed" });
   }
 
-  const otp = Math.floor(100000 + Math.random() * 900000);
+  // Generate a 10-digit OTP (no leading zeros).
+  const otp = Math.floor(1000000000 + Math.random() * 9000000000);
 
   await Otp.create({
     identifier: email,

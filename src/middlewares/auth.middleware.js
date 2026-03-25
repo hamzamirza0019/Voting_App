@@ -1,14 +1,19 @@
 const jwt = require("jsonwebtoken");
 
 module.exports = (req, res, next) => {
-  const token = req.headers.authorization;
+  let token = req.headers.authorization;
 
   if (!token) {
     return res.status(401).json({ message: "Unauthorized" });
   }
 
+  if (typeof token === "string" && token.startsWith("Bearer ")) {
+    token = token.slice(7);
+  }
+
   try {
-    const decoded = jwt.verify(token, "SECRET");
+    const secret = process.env.JWT_SECRET || "CHANGE_ME_STRONG_SECRET";
+    const decoded = jwt.verify(token, secret);
     req.user = decoded;
     next();
   } catch (err) {
