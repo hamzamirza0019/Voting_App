@@ -1,21 +1,22 @@
+const mongoose = require("mongoose");
+
 const nominationSchema = new mongoose.Schema({
   memberId: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: "Member"
+    ref: "Member",
   },
 
-  electionId: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "Election"
-  },
-
-  role: {
+  position: {
     type: String,
-    enum: ["PRESIDENT", "SECRETARY", "TREASURER"]
+    enum: ["PRESIDENT", "SECRETARY", "TREASURER"],
   },
 
-  approved: { type: Boolean, default: false }
+  // Kept for compatibility; admin nominations are active immediately.
+  approved: { type: Boolean, default: true },
 
 }, { timestamps: true });
+
+// Prevent duplicate nominations for the same position/member.
+nominationSchema.index({ memberId: 1, position: 1 }, { unique: true });
 
 module.exports = mongoose.model("Nomination", nominationSchema);
